@@ -81,7 +81,7 @@
       "dependencies" : [],
       "disabled" : false,
       "displayName" : "Descriptive - Accessibility",
-      "id" : "yUREuXkaJwQ9lGpkjhvuY1uz8HZXWy",
+      "id" : "vmhub-descriptive-accessibility",
       "type" : "Divider"
    },
    {
@@ -111,7 +111,7 @@
       "dependencies" : [],
       "disabled" : false,
       "displayName" : "Descriptive - People and Places",
-      "id" : "yUREuXkaJwQ9lGpkjhvuY1uz8HZXWy",
+      "id" : "vmhub-descriptive-people-places",
       "type" : "Divider"
    },
    {
@@ -385,7 +385,7 @@
       "dependencies" : [],
       "disabled" : false,
       "displayName" : "Descriptive - News media",
-      "id" : "yUREuXkaJwQ9lGpkjhvuY1uz8HZXWy",
+      "id" : "vmhub-descriptive-news-media",
       "type" : "Divider"
    },
    {
@@ -412,7 +412,7 @@
       "dependencies" : [],
       "disabled" : false,
       "displayName" : "Administrative - General",
-      "id" : "yUREuXkaJwQ9lGpkjhvuY1uz8HZXWy",
+      "id" : "vmhub-administrative-general",
       "type" : "Divider"
    },
    {
