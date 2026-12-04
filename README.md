@@ -56,6 +56,108 @@ Special thanks to the following, who graciously created example Views that you c
 - David Riecks, Michael Steidl and Brendan Quinn from [IPTC](https://iptc.org) for their collaboration and amazingly helpful feedback. 
 - Martin Gersbach for creating a [repository of useful config files for common metadata namespaces and properties](https://github.com/MuseosAbiertos/Adobe-Bridge-Custom-Metadata-JSON-Presets).
 
+## Changes for 2.0.31
+
+### New: Remote Views in Lightroom Classic
+
+- Lightroom Classic can now load Views from a URL.
+  
+### New: Recovery for broken Views
+
+- When a View cannot be loaded or contains invalid fields, a dialog now explains the problem and offers these choices:
+
+  - **Continue Without Broken Fields** opens the View without the invalid fields. If a field inside a Structure or Table
+  is invalid, the entire Structure or Table is skipped so that its metadata is never partially overwritten. The View
+  file is not changed.
+  - **Choose Another View** lets you pick a different View.
+  - **Edit View** (Bridge and other CEP hosts) opens the View in the View Editor. If the View contains malformed JSON,
+  you can correct the JSON in the editor.
+  - In Lightroom Classic, **Cancel** returns to the View that was selected before the change, including unsaved values.
+
+### Improved: View validation in View editor
+
+- The View Editor now validates Views more strictly, which reduces read and display errors.
+- The View Editor adds missing field IDs automatically and lists the fields it updated. The View is marked as
+  changed, and you are prompted to save before leaving.
+
+- **Current Template Path** is now a link:
+  - Local Views open their folder in Finder or File Explorer, including network-share paths on Windows.
+  - Remote Views open the View's JSON URL in your default browser.
+
+### Improved: Lightroom Classic
+
+- In **Edit Custom Metadata…**, Dividers, Subsections, and Structure titles now have distinct heading styles:
+- Image Regions fields are now hidden in Lightroom Classic. Previously they appeared as an editable text field.
+  Views that contain only Image Regions report that they have no supported fields.
+- Checkbox and Switch values of `false` and `0` are now saved correctly.
+
+### Fixed: Example Views
+
+- Fixed a missing ID that prevented the **Licensor** structure from displaying in the IPTC Photo Metadata (all) View.
+- Fixed duplicate field IDs in the IPTC VM Hub core View and both MuseosAbiertos ISAD(G) Views.
+- All 40 bundled Views now pass validation in Bridge, Premiere Pro, the View Editor, and Lightroom Classic.
+
+
+## Changes for 2.0.30
+
+## IMPORTANT This release provides critical bug fixed for 2.0.29, which has been retracted from Adobe Marketplace. If you are using that version, please update to this one.
+
+### New: MWG Image Regions
+
+- The Image Regions field now displays and edits both IPTC Image Regions and MWG regions, including legacy face regions.
+  Each region is labeled by its source.
+- MWG names, descriptions, people, types, roles, and geometry are mapped into the Image Regions editor. Supported
+  geometry includes rectangles, circles, points, and rotated rectangles.
+- MWG-specific details that do not have a direct IPTC equivalent are retained in the converted IPTC region's MWG
+  metadata structure.
+- The Configurator now provides a **Convert MWG Regions to IPTC Image Regions when saving** option.
+
+### Fixed: Remote Views, Tags, and MultiDropdown
+
+- Fixed a MultiDropdown initialization error that could stop Views such as the PLUS example from rendering. Adding a
+  selection now preserves existing values and avoids duplicates.
+- Image Region metadata read failures are reported and prevent editing, rather than appearing as an empty region list.
+
+## Changes for 2.0.29 (VERSION RETRACTED. THESE CHANGES APPEAR IN 2.0.30 and higher)
+
+### Improved: Image Region previews
+
+- Image Region previews now honor XMP rotation and mirroring, including images marked for a 90-degree rotation.
+- Zoom instructions now show the appropriate shortcut: **⌘ + wheel** on macOS and **Ctrl + wheel** on Windows.
+- IPTC Image Region coordinates remain relative to the stored, unrotated pixel data. Display rotation does not rewrite the saved coordinates; edits in the rotated preview are mapped back to the stored coordinate system.
+
+### Fixed: Structure previews and metadata editing
+
+- Fixed Structure previews that could display a value using the wrong field's formatting.
+- Structure accordions reset when switching between selected assets.
+- Fixed missing values in nested Language Alternative editors.
+
+## Changes for 2.0.28
+
+### New Field: Image Region
+
+- IPTC Image Regions are now supported via a visual interface that lets users draw regions on their images and populate required metadata.
+- Includes new IPTC Image Region example View!
+
+### New Presets Editor
+
+- A new Presets editor lets you choose which properties a Preset applies. Unchecked properties keep their stored values.
+- You can add or remove properties in an existing Preset, and property names are resolved across all configured Views.
+
+### Presets can be used in Lightroom Classic
+
+- The Lightroom Classic plugin can now apply Presets. The values are applied to the form for review before anything is saved.
+
+### Improved Filter interface
+
+- When you have multiple properties with the same name and you use the Filter Panel, the property dropdown now shows which View each duplicate property comes from.
+
+### Fixed
+
+- Fixed a crash when using Checkbox Groups, Switch Groups or Tags.
+- Fixed Tab Manager so that changes to a tab's name or linked View are saved, and reordering tabs no longer leaves duplicate rows. Duplicate tab IDs in an existing settings file are repaired when the file is loaded.
+
+
 ## Changes for 2.0.27
 
 ### New: Cultural Heritage Imaging metadata example
