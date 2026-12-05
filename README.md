@@ -4,15 +4,14 @@
 The Custom Metadata Panel provides Enterprises and individuals with a way to focus their attention on critical metadata in one panel.
 
 The panel is completely customizable and helps end users and DAM managers tune their metadata view for maximum accuracy and efficiency. With many form field types and available metadata presets, it expands the metadata capabilities of Creative Cloud Desktop applications without using XML or special coding.
-Form fields include:
+Available field families include the following; see the [Field Types and Compatibility catalog](https://github.com/adobe-dmeservices/custom-metadata/wiki/Field-Types-and-Compatibility) for host and file-format limits:
 * Text and Multiple Text
 * Language Alternatives for Text Fields
 * Numbers and Multiple Numbers
 * Tags (like Keywords) but with controlled vocabulary
-* Hierarchical Tags
-* Dropdown
-* Multi-select Dropdown
-* Date and Multi-Date
+* [Hierarchical Tags](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataHierarchicalTags) with a constrained tree vocabulary
+* [Dropdown and Multi-select Dropdown](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataDropdown), including linked mappings that set multiple XMP properties from one option in CEP hosts
+* [Date and Multi-Date](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataDate), with separate display and entry timezone controls in CEP hosts
 * Checkbox and Checkbox Group
 * Switch and Switch Group
 * Radio Buttons
@@ -21,8 +20,9 @@ Form fields include:
 * Tables
 * Calculation Fields
 * Hidden fields
-* Quicktime metadata properties for documents that support them
-* Office Document metadata properties
+* [Image Regions](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataImageRegions) for IPTC and MWG regions, with visual editing and optional MWG-to-IPTC conversion when saving
+* [QuickTime metadata](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataQuickTime) embedded in supported MP4/MOV files
+* [Office Document metadata](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataOffice) in DOCX/XLSX/PPTX files
 * AEM-specific Fields
   * AEM Tags
   * AEM Smart Tags (read-only with optional push to XMP Keywords)
@@ -31,24 +31,29 @@ Form fields include:
   * AEM AI Keywords (read-only with optional push to XMP Keywords)
 * Read-only fields
   * Maps (uses XMP GPS fields)
+  * File History
   * Links (for compound documents like InDesign and Illustrator)
   * Swatches
   * Plates (inks)
   * Fonts
 
-**Filter mode** lets you quickly filter your files in Bridge by any property in your Views!
+**Bridge metadata filtering** lets you find files using properties defined in your Views. See the [Bridge user guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/Using-Bridge-with-the-Custom-Metadata-Panel) and [Search / Filter guidance](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataSearch).
 
-**AEM Asset Link integration** When using Adobe Asset Link, you can view and modify asset metadata that is stored in AEM without affecting the local binary. You can also check-out linked assets from InDesign. 
+**AEM and Adobe Asset Link integration** lets you view and modify recognized linked assets' metadata in AEM, the authoritative source, without automatically rewriting the local binary. Checkout is a separate workflow. [AEM AI suggestions and Smart Tags](https://github.com/adobe-dmeservices/custom-metadata/wiki/MetadataAEMAI) can be promoted into editable Title, Description, or Keywords fields in the same View for review before saving; the panel does not generate AI content. See the [AEM and Adobe Asset Link guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/AEM-and-Adobe-Asset-Link).
 
-Other features include a read-only entries, synced field values, section dividers, a built-in form editor, form definition file import and export, metadata Preset import and export, and the ability to use a URL as the location for the form. This last feature is ideal for Enterprise or group applications, where a DAM Manager posts the form to a common location and all users get the latest and greatest. For full docuentation, please see our [user guide](https://github.com/adobe-dmeservices/custom-metadata/wiki).
+Other features include read-only entries, synced field values, section dividers, a built-in View Editor, View and Preset import and export, and [selective metadata Presets](https://github.com/adobe-dmeservices/custom-metadata/wiki/Metadata-Presets). Presets apply only included, applicable properties in the current View; unchecked properties leave destination values unchanged. URL-based Views let a DAM Manager share a centrally maintained form with a team.
 
-See the Table of Contents for help with using and configuring the panel.
+A View defines a form, not a guarantee that every property can be written in every application or asset format. Office files enable Office metadata fields rather than ordinary XMP controls; QuickTime and informational fields also depend on the file and host. **Lightroom Classic uses a separate plug-in with a supported subset of fields**, not the full CEP interface. Image Regions, Hierarchical Tags, Tables, Calculation, Hidden, QuickTime, Office, AEM, and informational fields are not supported there. See the [Lightroom Classic guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/Custom-Metadata-Panel-in-Lightroom-Classic).
+
+Start with the [user guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/Custom-Metadata-Panel-user-guide), [View Editor guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/Using-the-View-Editor), and [example Views](https://github.com/adobe-dmeservices/custom-metadata/wiki/Using-Example-Views). For user-authored View JSON, settings, and Presets, use the [Advanced Configuration reference](https://github.com/adobe-dmeservices/custom-metadata/wiki/Advanced-Configuration).
 
 Exchange link to panel: [https://exchange.adobe.com/creativecloud.details.103752.html](https://exchange.adobe.com/creativecloud.details.103752.html)
 
 ***Enterprise Admins can include this and other extensions when they create Managed Packages in the Admin Console. [Read the Adobe Help Documentation here.](https://helpx.adobe.com/enterprise/using/create-nul-packages.ug.html#Managedpackages)*** Search for Custom Metadata Panel during step 7 to include it and other Extensions in your Managed Package.
 
 ***For Enterprise customers who cannot create Managed Packages to deploy Marketplace extensions, we have made it available as a Release. See the [Releases section of this repository](https://github.com/adobe-dmeservices/custom-metadata/releases) to get the latest version.***
+
+The current release is [2.0.31](https://github.com/adobe-dmeservices/custom-metadata/releases/tag/2.0.31). The CEP extension requires **CEP/CSXS 11.0 or later**, with minimum hosts **Bridge 12.0, Photoshop 23.0, Illustrator 25.3, Premiere Pro 15.4, and InDesign 16.3**. See [adding the panel to your application](https://github.com/adobe-dmeservices/custom-metadata/wiki/Adding-the-Custom-Metadata-Panel-to-your-Application). The release's CEP ZXP does not establish automatic installation of Lightroom's separate plug-in and native helper; a confirmed Lightroom deployment guide remains pending.
 
 See a video tour at [https://youtu.be/48T_xxx_i6Y](https://youtu.be/48T_xxx_i6Y)
 
@@ -58,49 +63,22 @@ Special thanks to the following, who graciously created example Views that you c
 
 ## Changes for 2.0.31
 
-### New: Remote Views in Lightroom Classic
+This release focuses on remote Views, recovery, and editor reliability. The field families and workflows above include features introduced in earlier releases.
 
-- Lightroom Classic can now load Views from a URL.
-  
-### New: Recovery for broken Views
+- **New: Remote Views in Lightroom Classic.** URL-based Views download in the background each time they load, without caching. Download, HTTP, and JSON errors are reported instead of silently switching to another View.
+- **New: Guided recovery for broken Views.** Choose **Continue Without Broken Fields**, **Choose Another View**, or **Edit View** in Bridge and other CEP hosts. An invalid Structure/Table child skips the entire compound field; continuing does not repair the file. Lightroom's **Cancel** restores the previous View and unsaved values, and saving accepted fields preserves metadata for skipped fields. Bridge Filter uses only accepted fields after you choose to continue. See [View troubleshooting and recovery](https://github.com/adobe-dmeservices/custom-metadata/wiki/Troubleshooting-Views).
+- **Improved: View Editor repairs and validation.** Missing field IDs are added automatically and listed; save the View to keep the repairs. Validation also accepts existing valid forms such as numeric IDs, Tables using `columns.fields`, and Checkbox/Switch options written as JSON text.
+- **Improved: Current Template Path.** The link opens a local View's folder in Finder/File Explorer (including Windows network shares), or a remote View's JSON URL in the browser.
+- **Improved: Lightroom Classic.** Divider, Subsection, and Structure headings are visually distinct. Image Regions are no longer shown as editable text; Views containing only those fields report no supported fields. Checkbox/Switch values of `false` and `0` now save correctly.
+- **Fixed: Example Views.** Corrected the Licensor ID in IPTC Photo Metadata (all), and duplicate IDs in IPTC VM Hub core and both MuseosAbiertos ISAD(G) Views. The release reports all 40 bundled Views pass validation in Bridge, Premiere Pro, the View Editor, and Lightroom Classic; this does not imply every field is supported in every host.
 
-- When a View cannot be loaded or contains invalid fields, a dialog now explains the problem and offers these choices:
+See the [full 2.0.31 release notes](https://github.com/adobe-dmeservices/custom-metadata/releases/tag/2.0.31). No View template changes are required; compare edited copies of bundled examples with the corrected versions.
 
-  - **Continue Without Broken Fields** opens the View without the invalid fields. If a field inside a Structure or Table
-  is invalid, the entire Structure or Table is skipped so that its metadata is never partially overwritten. The View
-  file is not changed.
-  - **Choose Another View** lets you pick a different View.
-  - **Edit View** (Bridge and other CEP hosts) opens the View in the View Editor. If the View contains malformed JSON,
-  you can correct the JSON in the editor.
-  - In Lightroom Classic, **Cancel** returns to the View that was selected before the change, including unsaved values.
-
-### Improved: View validation in View editor
-
-- The View Editor now validates Views more strictly, which reduces read and display errors.
-- The View Editor adds missing field IDs automatically and lists the fields it updated. The View is marked as
-  changed, and you are prompted to save before leaving.
-
-- **Current Template Path** is now a link:
-  - Local Views open their folder in Finder or File Explorer, including network-share paths on Windows.
-  - Remote Views open the View's JSON URL in your default browser.
-
-### Improved: Lightroom Classic
-
-- In **Edit Custom Metadata…**, Dividers, Subsections, and Structure titles now have distinct heading styles:
-- Image Regions fields are now hidden in Lightroom Classic. Previously they appeared as an editable text field.
-  Views that contain only Image Regions report that they have no supported fields.
-- Checkbox and Switch values of `false` and `0` are now saved correctly.
-
-### Fixed: Example Views
-
-- Fixed a missing ID that prevented the **Licensor** structure from displaying in the IPTC Photo Metadata (all) View.
-- Fixed duplicate field IDs in the IPTC VM Hub core View and both MuseosAbiertos ISAD(G) Views.
-- All 40 bundled Views now pass validation in Bridge, Premiere Pro, the View Editor, and Lightroom Classic.
-
+The sections below preserve release history, not current setup instructions. For current AEM behavior and Lightroom workflows or field support, use the linked guides above.
 
 ## Changes for 2.0.30
 
-## IMPORTANT This release provides critical bug fixed for 2.0.29, which has been retracted from Adobe Marketplace. If you are using that version, please update to this one.
+## IMPORTANT This release provides critical bug fix for 2.0.29, which has been retracted from Adobe Marketplace. If you are using that version, please update to this one.
 
 ### New: MWG Image Regions
 
@@ -366,7 +344,7 @@ Read Only. Displays the fonts used in the file. Each font entry shows the font n
 
 ### New Feature: Filter Mode
 
-Views can now include a Search field that filters all visible fields by their current values. This allows users to quickly find properties by value within a large View.
+Views can now include a Search field for Bridge metadata filtering, letting users find files by properties defined in their Views.
 
 ---
 
@@ -421,11 +399,11 @@ Custom Metadata now supports hierarchical keywords in Bridge and Lightroom Class
 
   This release introduces a complete Lightroom Classic plugin that brings Custom Metadata Panel's view-based metadata editing to Lightroom's Library module.
 
-  **How it works.** The plugin reads your existing CMP view templates directly from the shared settings file — the same JSON you configure in Bridge or Photoshop. At Lightroom startup, it registers all custom fields from all your views into Lightroom's metadata schema. From the Library menu, **Library > Custom Metadata > Edit Custom Metadata…** opens a dynamically generated editing dialog built from your active view template. Because the template is reloaded fresh on every open, any changes made in the CMP Configurator appear immediately in Lightroom without restarting.
+  **How it works.** The plug-in uses shared settings and Views configured in Bridge or another CEP host. With the plug-in installed, use **Library > Plug-in Extras > Edit Custom Metadata...**. Edit Views and Tabs in the CEP panel, then restart Lightroom after configuration changes; View editing is not available in Lightroom.
 
-  **XMP read/write.** Lightroom Classic does not provide full programmatic XMP access, so the plugin ships with a companion command-line tool (`xmp-cli`) for both Mac and Windows, built on Adobe's official XMP Toolkit SDK. When saving metadata, the plugin writes through the CLI to embed XMP directly in the photo file and also writes a `.xmp` sidecar alongside it. On read, it follows a fallback chain: sidecar on disk → embedded XMP in the file → Lightroom's cached xmpPacket. On Windows, the CLI runs as a persistent background daemon during the Lightroom session to avoid a console window flashing on every metadata operation.
+  **Separate plug-in.** Lightroom uses a separate plug-in and native helper, not the CEP panel itself. Do not infer their installation from the CEP ZXP; consult the [Lightroom Classic guide](https://github.com/adobe-dmeservices/custom-metadata/wiki/Custom-Metadata-Panel-in-Lightroom-Classic) for current guidance and limitations.
 
-  **Field type coverage.** Nearly all CMP field types render natively in the dialog: text, number, URL (with an Open button), date/time picker, checkbox, switch, radio group, dropdown, tags, multi-select, checkbox group, multi-text, language alternatives, structure, and calculated/read-only fields. Fields that are inherently unsupported in Lightroom — Camera Metadata (QuickTime atoms), Office Metadata, AEM Tags, and Premiere Pro Clip metadata — are skipped. Structures with array types (bag/seq) are fully editable with item navigation and add/remove controls.
+  **Field type coverage.** Ordinary text, language alternatives, number, date, URL, choices, Tags, and Structures are supported, along with layout headings. Controls and advanced settings are not all equivalent to CEP; unsupported types such as Calculation and informational fields are excluded. The current supported-field list is in the Lightroom guide.
 
   **Multi-photo editing.** Selecting multiple photos and opening the dialog shows the common value for each field. Fields with differing values across the selection are left blank; saving writes only the fields the user explicitly edits.
 
